@@ -4,8 +4,8 @@ A romantic, playful, interactive web universe crafted with React, TypeScript, Ta
 
 ## Two Separate Experiences
 
-1. **Girlfriend Website (`/`)** — Unlocked with `LOVE_SECRET_PASSWORD` (`28-08-26`). Includes Home, Our Memories, Reasons I Love You, Jealous Boyfriend Zone (with response consent before saving answers), Secret Love Locker, and Final Love Letter.
-2. **Hidden Boyfriend Admin Dashboard (`/admin`)** — Completely hidden from the girlfriend's navigation. Unlocked only with `OWNER_DASHBOARD_PASSWORD` (`10-11-06`). Allows managing uploaded boy pictures, creating/editing/reordering questions and reactions, editing game settings & the secret final question, and viewing/exporting her consented responses.
+1. **Girlfriend Website (`/`)** — Unlocked with. Includes Home, Our Memories, Reasons I Love You, Jealous Boyfriend Zone (with response consent before saving answers), Secret Love Locker, and Final Love Letter.
+2. **Hidden Boyfriend Admin Dashboard (`/admin`)** — Completely hidden from the girlfriend's navigation. Unlocked only with  Allows managing uploaded boy pictures, creating/editing/reordering questions and reactions, editing game settings & the secret final question, and viewing/exporting her consented responses.
 
 ## Environment Variables
 
