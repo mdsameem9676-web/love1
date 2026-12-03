@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 
 interface AnimatedEnvelopeProps {
   isOpen: boolean;
@@ -11,7 +12,7 @@ interface AnimatedEnvelopeProps {
 
 export const AnimatedEnvelope: React.FC<AnimatedEnvelopeProps> = ({
   isOpen,
-  label = 'For Princess ❤️',
+  label = GIRLFRIEND_PERSONALIZATION.finalPage.envelopeLabel,
   sublabel,
   size = 'md',
   onClick,

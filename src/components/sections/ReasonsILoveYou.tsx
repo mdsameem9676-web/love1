@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Heart, Sparkles } from 'lucide-react';
 import { useUniverse } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 import { HeartExplosion } from '../animations/HeartExplosion';
 import { LoveButton } from '../ui/LoveButton';
 import { TypingText } from '../ui/TypingText';
@@ -54,7 +55,7 @@ export const ReasonsILoveYou: React.FC = () => {
             Reasons I Love You
           </h1>
           <p className="mt-1 text-sm sm:text-base text-rose-700/85">
-            Revealed {progress.revealedReasonIds.length} of {reasons.length} little love notes.
+            Revealed {progress.revealedReasonIds.length} of {reasons.length} little love notes {GIRLFRIEND_PERSONALIZATION.reasons.subtitleSuffix}.
           </p>
         </div>
 

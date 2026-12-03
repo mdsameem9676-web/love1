@@ -1,4 +1,5 @@
 import type { LoveUniverseConfig } from '../src/types/universe';
+import { GIRLFRIEND_PERSONALIZATION } from '../src/config/personalization.js';
 
 /**
  * ============================================================================
@@ -77,25 +78,25 @@ function createCartoonBoyPlaceholderSvg(
 
 export const LOVE_UNIVERSE_CONFIG: LoveUniverseConfig = {
   profile: {
-    girlfriendNickname: 'Princess',
+    girlfriendNickname: GIRLFRIEND_PERSONALIZATION.name,
     boyfriendNickname: 'Your Favourite Jealous Idiot',
     boyfriendShortName: 'Your Boyfriend',
-    coupleTagline: 'Two goofy souls, one ridiculously cute universe.',
+    coupleTagline: 'Of all the people in this world, my heart chose you, Chinnu.',
     importantDates: [
       {
         label: 'The Day Our Story Started',
         date: 'Our Special Day',
-        note: 'When a simple hello turned into my favourite chapter.',
+        note: 'When a simple hello with Chinnu turned into my favourite chapter.',
       },
       {
         label: 'First Endless Conversation',
         date: 'Late Night Magic',
-        note: 'We forgot what time it was because talking to you felt like home.',
+        note: 'We forgot what time it was because talking to My Love felt like home.',
       },
       {
         label: 'Our Special Future Date',
-        date: 'August 28',
-        note: 'Marked in stars, hearts, and a secret password.',
+        date: 'October 28',
+        note: 'Marked in stars, hearts, and a secret password just for Princess.',
       },
     ],
     couplePhotos: {
@@ -108,7 +109,7 @@ export const LOVE_UNIVERSE_CONFIG: LoveUniverseConfig = {
         '💑'
       ),
       herAvatar: createRomanticPlaceholderSvg(
-        'My Princess',
+        'My Chinnu',
         'Cutest smile in the universe',
         '#ffd6e7',
         '#fff0f6',
@@ -117,7 +118,7 @@ export const LOVE_UNIVERSE_CONFIG: LoveUniverseConfig = {
       ),
       hisAvatar: createRomanticPlaceholderSvg(
         'Jealous Idiot',
-        'Full-time admirer of Princess',
+        'Full-time admirer of Chinnu',
         '#ede9fe',
         '#ffe4e6',
         '#be123c',
@@ -127,29 +128,25 @@ export const LOVE_UNIVERSE_CONFIG: LoveUniverseConfig = {
   },
 
   welcome: {
-    heading: 'Welcome to My Little Universe, Princess ❤️',
-    subtitle: 'A little world created by your favourite jealous idiot.',
-    typingLines: [
-      'Every sparkle in here belongs to you...',
-      'Built with 100% love, 200% drama, and infinite hugs...',
-      'Ready to see how obsessed I am with you, Princess?',
-    ],
-    ctaLabel: 'Enter My Love World 💗',
+    heading: GIRLFRIEND_PERSONALIZATION.welcome.heading,
+    subtitle: GIRLFRIEND_PERSONALIZATION.welcome.subtitle,
+    typingLines: [...GIRLFRIEND_PERSONALIZATION.welcome.typingLines],
+    ctaLabel: GIRLFRIEND_PERSONALIZATION.welcome.ctaLabel,
   },
 
   loveQuestion: {
-    firstQuestion: 'Do you love me?',
-    yesResponse: "I KNEW IT! You're my favourite person! 😭❤️",
-    secondQuestion: "Don't you love me anymore? 🥺",
-    noAgainHeadline: "Excuse me?! Who gave you permission to break my heart? 😭",
+    firstQuestion: 'Do you love me, Chinnu?',
+    yesResponse: "I KNEW IT! You're My Favourite Person, Chinnu! 😭❤️",
+    secondQuestion: "Don't you love me anymore, My Chinnu? 🥺",
+    noAgainHeadline: "Excuse me, Princess?! Who gave you permission to break my heart? 😭",
     noAgainSubline: "You're supposed to love me!",
     dodgingMessages: [
-      'Nice try! That button is allergic to breaking my heart 🏃‍♂️💨',
+      'Nice try, Chinnu! That button is allergic to breaking my heart 🏃‍♂️💨',
       'Nope! The NO button just ran away for its own safety 😂',
       'Oops! Missed again! My jealousy defense shield is active 🛡️❤️',
-      'Even the button knows you secretly love me 🥺✨',
+      'Even the button knows My Love secretly adores me 🥺✨',
       'Stop chasing NO and press the shiny YES right there 👉💗',
-      'Okay, you are officially too cute to argue with, just click YES 😭❤️',
+      'Okay Chinnu, you are officially too cute to argue with — click YES 😭❤️',
     ],
   },
 
@@ -321,81 +318,79 @@ export const LOVE_UNIVERSE_CONFIG: LoveUniverseConfig = {
     },
     {
       id: 'r-7',
-      shortText: 'You make me want to be better.',
+      shortText: 'You are my favourite person.',
       fullText:
-        'Loving you inspires me to grow, dream bigger, and build a gentle, happy future with you.',
+        'You are my favourite notification, my favourite smile and my favourite person.',
       emoji: '🌷',
     },
     {
       id: 'r-8',
-      shortText: 'You are simply my Princess.',
+      shortText: 'You are simply My Chinnu.',
       fullText:
-        'Out of billions of people on this planet, somehow my heart picked you and refuses to look anywhere else.',
+        'Of all the people in this world, my heart chose you, Chinnu — and if I had to choose again, I would still choose you, every single time.',
       emoji: '👑',
     },
   ],
 
   jealousyZone: {
     title: 'Jealous Boyfriend Zone',
-    introHeading: "Let's See Who Gets Your Attention Today",
-    introSubtitle:
-      "Don't worry, Princess. Your favourite jealous idiot has prepared a few questions for you.",
-    introSpeech:
-      'I promise I am 100% calm and totally mature about this... mostly. Ready when you are, Princess!',
+    introHeading: GIRLFRIEND_PERSONALIZATION.jealousyZone.introHeading,
+    introSubtitle: GIRLFRIEND_PERSONALIZATION.jealousyZone.introSubtitle,
+    introSpeech: GIRLFRIEND_PERSONALIZATION.jealousyZone.introSpeech,
     makeHappyMessage:
-      "Okay, jealousy switched off. Come here, I just want to hug you. You're my favourite person.",
+      "Okay, jealousy switched off, Chinnu. Come here, I just want to hug you. You're my favourite person.",
     randomReactions: [
-      'Who invited this gentleman into our little universe?',
-      'Okay, I admit he looks good. But have you seen your boyfriend’s dedication?',
-      'One minute. Let me update my jealousy settings.',
-      'I was happy five seconds ago. What happened? 😂',
+      'Who invited this gentleman into Chinnu’s little universe?',
+      'Okay, I admit he looks good. But has he adored My Chinnu the way I do?',
+      'One minute. Let me update my jealousy settings, My Love.',
+      'I was happy five seconds ago, Chinnu. What happened? 😂',
       'Excuse me while I dramatically stare out a rainy window for 3 seconds.',
-      'Spoiler alert: even on my silliest jealous day, you still own my whole heart ❤️',
+      'Spoiler alert: even on my silliest jealous day, Chinnu still owns my whole heart ❤️',
     ],
     secretFinal: {
-      teaserMessage: 'Princess, one last question before you leave...',
+      teaserMessage: 'Chinnu, one last question before you leave...',
       openButtonLabel: 'Open Your Final Question',
       question:
-        'Okay Princess, enough about other boys. Who is the one person who made this entire website just for you?',
+        'Okay My Chinnu, enough about other boys. Who is the one person who built this entire universe just for you?',
       options: [
         {
           id: 'A',
           text: 'That handsome guy in the pictures 😂',
-          reaction: 'WHAT?! AFTER ALL THIS EFFORT?! I NEED TO SIT DOWN! 😂',
+          reaction: 'WHAT?! AFTER ALL THIS EFFORT, CHINNU?! I NEED TO SIT DOWN! 😂',
           expression: 'betrayed',
         },
         {
           id: 'B',
           text: 'My favourite jealous idiot ❤️',
-          reaction: 'CORRECT! MY HEART HAS OFFICIALLY RECOVERED! ❤️',
+          reaction: 'CORRECT! MY HEART HAS OFFICIALLY RECOVERED, MY LOVE! ❤️',
           expression: 'happy',
         },
         {
           id: 'C',
-          text: 'Someone who loves annoying me.',
-          reaction: 'I ADMIT IT. ANNOYING YOU IS MY SPECIAL TALENT! 😂',
+          text: 'Someone who loves teasing me.',
+          reaction: 'I ADMIT IT. TEASING MY CHINNU IS MY SPECIAL TALENT! 😂',
           expression: 'confused',
         },
         {
           id: 'D',
           text: 'Obviously, my boyfriend!',
-          reaction: 'I KNEW IT! COME HERE, PRINCESS. UNLIMITED HUGS FOR YOU! ❤️',
+          reaction: 'I KNEW IT! COME HERE, CHINNU. UNLIMITED HUGS FOR YOU! ❤️',
           expression: 'happy',
         },
       ],
     },
     finalSurprise: {
-      heading: 'You Found the Answer!',
+      heading: 'You Found the Answer, Chinnu!',
       subtitle: "It's me, your favourite jealous idiot.",
       paragraphs: [
-        'All those boys were just part of my silly questions. The real reason behind this entire little universe is YOU.',
-        'I made this website to make you smile, laugh and feel special.',
-        "No matter how much I tease you, you're my favourite person.",
+        'All those boys were just part of my silly questions. This little universe belongs to you, Chinnu.',
+        'I made this website to make My Chinnu smile, laugh and feel deeply loved every single day.',
+        'If I had to choose again, I would still choose you, every single time.',
       ],
-      closingLine: 'I LOVE YOU, PRINCESS! ❤️',
+      closingLine: GIRLFRIEND_PERSONALIZATION.finalPage.closingLine,
       hugButtonLabel: 'Give Your Boyfriend a Hug',
-      hugReply: "Best hug ever! I'm never giving it back! 😂❤️",
-      footer: 'Handcrafted with love by your favourite jealous idiot ❤️',
+      hugReply: "Best hug ever, Chinnu! I'm never letting go! 😂❤️",
+      footer: GIRLFRIEND_PERSONALIZATION.finalPage.footerText,
     },
     starterCards: [
       {
@@ -569,69 +564,69 @@ export const LOVE_UNIVERSE_CONFIG: LoveUniverseConfig = {
     {
       id: 's-1',
       kind: 'letter',
-      title: 'Open When You Miss Me',
+      title: 'Open When You Miss Me, Chinnu',
       preview: 'A folded note for quiet nights...',
       date: 'Sealed with a Kiss',
       content:
-        'My dearest Princess,\n\nWhenever you feel far from me for even a single second, close your eyes and remember that I am probably thinking about you right at that exact moment too.\n\nNo distance or busy day can ever shrink how much space you hold in my heart. You are always right here with me.',
+        'My Dearest Chinnu,\n\nWhenever you feel far from me for even a single second, close your eyes and remember that I am probably thinking about you right at that exact moment too.\n\nOf all the people in this world, my heart chose you, Chinnu. You are always right here with me.',
       signature: 'Forever yours, your goofy boyfriend ❤️',
     },
     {
       id: 's-2',
       kind: 'message',
-      title: 'A Tiny Secret Confession',
+      title: 'A Tiny Confession For My Love',
       preview: 'Something I smile about every day...',
       date: 'Private Note',
       content:
-        'Every time my phone lights up with your name, I still get the same silly grin I had on day one. I pretend to be cool sometimes, but honestly? You completely have my whole heart wrapped around your little finger.',
+        'My Dearest Chinnu,\n\nEvery time my phone lights up with your name, I still get the same silly grin I had on day one. You are my favourite notification, my favourite smile and my favourite person.',
       signature: 'Your #1 fan 🥺💗',
     },
     {
       id: 's-3',
       kind: 'surprise',
-      title: 'Golden Hug & Kiss Coupon',
+      title: "Chinnu's Golden Hug & Kiss Coupon",
       preview: 'Redeemable anytime, zero expiry...',
       date: 'Lifetime Valid',
       content:
-        'OFFICIAL LOVE VOUCHER ✨\n\nThis voucher entitles Princess to:\n• Unlimited tight hugs (no time limit)\n• Extra forehead kisses on demand\n• One dramatic apology whenever I act too goofy\n• Guaranteed cuddles and snack sharing.',
+        'OFFICIAL LOVE VOUCHER ✨\n\nThis surprise voucher entitles Chinnu (Princess) to:\n• Unlimited tight hugs whenever she wants\n• Extra forehead kisses on demand\n• One dramatic apology whenever I act too goofy\n• Guaranteed cuddles and snack sharing for My Chinnu.',
       signature: 'Signed by Management (Me) 🤗',
     },
     {
       id: 's-4',
       kind: 'anniversary',
-      title: 'Our Special Milestone Note',
-      preview: 'For all the days behind & ahead...',
-      date: 'August 28 & Always',
+      title: 'For All Our Days Ahead, Chinnu',
+      preview: 'A promise tucked inside your vault...',
+      date: 'October 28 & Always',
       content:
-        'Thank you for every laugh, every patient moment, every sweet message, and every memory we have built so far. If I had to choose all over again, in every lifetime, I would still find my way straight back to you.',
+        'My Dearest Chinnu,\n\nThank you for every laugh, every patient moment, every sweet message, and every memory we have built so far. If I had to choose again, I would still choose you, every single time.',
       signature: 'All my love, always ❤️',
     },
     {
       id: 's-5',
       kind: 'voice',
-      title: 'Voice Note: Before You Sleep',
+      title: 'Voice Note: Goodnight, Chinnu',
       preview: 'Press play to hear my heart...',
       date: 'Audio Memory',
       content:
-        'A warm bedtime message recorded in heartbeats just for you. Click play to listen to the animated love waveform and read the spoken note.',
+        'A warm bedtime surprise recorded in heartbeats just for My Chinnu. Click play to listen to the animated love waveform and read the spoken note.',
       signature: 'Goodnight, Princess 🌙',
       voiceDuration: '0:24',
       voiceTranscript:
-        '"Hey Princess... just wanted to remind you before you sleep that you did amazing today, you are deeply loved, and tomorrow I get to adore you all over again. Sweet dreams, my favourite person."',
+        '"Hey Chinnu... just wanted to remind you before you sleep that you did amazing today, this little universe belongs to you, and tomorrow I get to adore you all over again. Sweet dreams, My Favourite Person."',
     },
   ],
 
   finalLetter: {
     paragraphs: [
-      "Out of all the people in this world, I'm happy that I found you.",
-      "I know I'm sometimes jealous, a little annoying, and sometimes a complete headache.",
-      'But all I want is to see you smile, make beautiful memories with you, and be someone you can always count on.',
-      'You are my favourite person, my happiness, and my little universe.',
+      'Of all the people in this world, my heart chose you, Chinnu.',
+      'You are my favourite notification, my favourite smile and my favourite person.',
+      "I know I'm sometimes jealous, a little annoying, and sometimes a complete headache — but this little universe belongs to you, Chinnu.",
+      'If I had to choose again, I would still choose you, every single time.',
     ],
-    closingLine: 'I LOVE YOU, MY PRINCESS. ❤️',
+    closingLine: GIRLFRIEND_PERSONALIZATION.finalPage.closingLine,
     hugButtonText: 'One More Hug? 🤗',
     hugReplyText:
-      'Sending the biggest, warmest, longest hug straight through the screen! Never letting go ❤️🫂',
-    footerText: 'Handcrafted with love by your favourite jealous idiot ❤️',
+      'Sending the biggest, warmest, longest hug straight through the screen to My Chinnu! Never letting go ❤️🫂',
+    footerText: GIRLFRIEND_PERSONALIZATION.finalPage.footerText,
   },
 };

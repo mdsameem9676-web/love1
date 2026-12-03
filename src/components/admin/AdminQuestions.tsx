@@ -46,7 +46,7 @@ const DEFAULT_Q_OPTIONS: Omit<GameOptionItem, 'id'>[] = [
   {
     optionLabel: 'C',
     optionText: 'Both are cute.',
-    reactionText: 'BOTH?! PRINCESS, I THOUGHT THIS WAS A COMPETITION! 😂',
+    reactionText: 'BOTH?! CHINNU, I THOUGHT THIS WAS A COMPETITION! 😂',
     expression: 'confused',
     jealousyDelta: 12,
     sortOrder: 2,

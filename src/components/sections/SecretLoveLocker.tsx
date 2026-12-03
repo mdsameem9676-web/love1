@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Lock, LockOpen, Mic, Pause, Play, Sparkles } from 'lucide-react';
 import { useUniverse } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 import type { SecretLockerItem } from '../../types/universe';
 import { AnimatedEnvelope } from '../animations/AnimatedEnvelope';
 import { HeartLockIllustration } from '../animations/HeartLockIllustration';
@@ -124,7 +125,7 @@ export const SecretLoveLocker: React.FC = () => {
           Secret Love Locker
         </h1>
         <p className="text-sm sm:text-base text-rose-700/85 max-w-xl mx-auto">
-          Locked away just for {config.profile.girlfriendNickname}. Read whenever you need extra love.
+          {GIRLFRIEND_PERSONALIZATION.loveLetters.vaultSubtitle}
         </p>
       </div>
 
@@ -141,7 +142,7 @@ export const SecretLoveLocker: React.FC = () => {
               <HeartLockIllustration unlocked={false} shakeKey={0} />
               <div className="space-y-2">
                 <h2 className="font-display text-2xl font-bold text-rose-900">
-                  Princess&apos;s Secret Vault
+                  {GIRLFRIEND_PERSONALIZATION.loveLetters.vaultTitle}
                 </h2>
                 <p className="text-sm text-rose-700 font-medium">
                   Contains {config.secretLocker.length} sealed letters, love coupons, and a bedtime voice note.

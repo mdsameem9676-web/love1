@@ -9,6 +9,7 @@ import { HeartExplosion } from '../animations/HeartExplosion';
 import { HeartLockIllustration } from '../animations/HeartLockIllustration';
 import { LoveButton } from '../ui/LoveButton';
 import { UniverseContext } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 
 interface PasswordGateProps {
   onAdminAuthenticated?: () => void;
@@ -123,21 +124,21 @@ export const PasswordGate: React.FC<PasswordGateProps> = ({
           <AnimatedEnvelope
             isOpen={unlocked}
             size="sm"
-            label="For Princess"
+            label={GIRLFRIEND_PERSONALIZATION.login.envelopeLabel}
             sublabel={unlocked ? 'Unlocked with love' : undefined}
           />
         </div>
 
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200/70 text-rose-700 text-xs font-semibold mb-3">
           <CalendarHeart className="w-3.5 h-3.5 text-rose-500" />
-          Enter Our Special Date (DD-MM-YY)
+          {GIRLFRIEND_PERSONALIZATION.login.dateBadge}
         </div>
 
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-rose-950 leading-snug">
-          A Little Secret Just For You ❤️
+          {GIRLFRIEND_PERSONALIZATION.login.heading}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-rose-700/85 font-medium">
-          Only my special girl knows the key.
+          {GIRLFRIEND_PERSONALIZATION.login.subtitle}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">

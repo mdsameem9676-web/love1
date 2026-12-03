@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useUniverse, type UniverseSectionId } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 import { AmbientRomanticBackground } from '../animations/AmbientRomanticBackground';
 
 const NAV_ITEMS: {
@@ -69,7 +70,7 @@ export const NavigationShell: React.FC<{ children: React.ReactNode }> = ({
                   My Love Universe
                 </h2>
                 <p className="text-xs font-semibold text-rose-500">
-                  For {config?.profile.girlfriendNickname ?? 'Princess'}
+                  For {config?.profile.girlfriendNickname ?? GIRLFRIEND_PERSONALIZATION.name}
                 </p>
               </div>
             </div>

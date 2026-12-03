@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useUniverse } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 import {
   ACCEPTED_PHOTO_EXT,
   ACCEPTED_VIDEO_EXT,
@@ -253,10 +254,10 @@ export const MemoryLane: React.FC = () => {
             Personal Scrapbook Gallery
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-rose-900">
-            Our Memories
+            {GIRLFRIEND_PERSONALIZATION.memories.heading}
           </h1>
           <p className="mt-1 text-sm sm:text-base text-rose-700/85">
-            Save our favourite photos and videos in one safe, romantic place.
+            {GIRLFRIEND_PERSONALIZATION.memories.subtitle}
           </p>
         </div>
 

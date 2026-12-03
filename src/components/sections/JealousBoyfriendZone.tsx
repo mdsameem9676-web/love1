@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useUniverse } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 import {
   completeConsentedGameApi,
   fetchRuntimeGameState,
@@ -311,7 +312,7 @@ export const JealousBoyfriendZone: React.FC = () => {
         <GlassCard className="p-10 text-center space-y-4">
           <PoutingBoyfriendIllustration mood="curious" />
           <h2 className="font-display text-2xl font-bold text-rose-900">
-            Hold on, Princess!
+            {GIRLFRIEND_PERSONALIZATION.jealousyZone.disabledHeading}
           </h2>
           <p className="text-base text-rose-700 max-w-md mx-auto">
             Your favourite jealous idiot is updating a few new surprises for this game right now. Check back in a moment!
@@ -332,7 +333,7 @@ export const JealousBoyfriendZone: React.FC = () => {
             {fallbackJz.title}
           </h1>
           <p className="text-sm text-rose-700/85 font-medium mt-0.5">
-            A playful picture challenge prepared just for Princess
+            {GIRLFRIEND_PERSONALIZATION.jealousyZone.headerSubtitle}
           </p>
         </div>
 

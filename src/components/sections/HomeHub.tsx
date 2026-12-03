@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useUniverse, type UniverseSectionId } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 import { LoveButton } from '../ui/LoveButton';
 
 const STORY_CHAPTERS: {
@@ -87,12 +88,13 @@ export const HomeHub: React.FC = () => {
               {config.profile.girlfriendNickname}
             </p>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-rose-950 leading-[1.12]">
-              Home
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-5xl font-bold text-rose-950 leading-[1.14]">
+              {GIRLFRIEND_PERSONALIZATION.home.heroHeading}
             </h1>
 
             <p className="text-lg sm:text-xl text-rose-900/80 font-medium leading-relaxed max-w-2xl">
-              {config.profile.coupleTagline} Right now we have{' '}
+              {config.profile.coupleTagline}{' '}
+              {GIRLFRIEND_PERSONALIZATION.home.secondaryQuote} Right now we have{' '}
               <span className="font-bold text-rose-700">
                 {memories.length} saved memories
               </span>{' '}
@@ -147,7 +149,7 @@ export const HomeHub: React.FC = () => {
                 className="w-full h-56 object-cover rounded-xl bg-rose-50"
               />
               <figcaption className="mt-4 text-center font-handwriting text-2xl text-rose-800 font-bold">
-                Me &amp; My {config.profile.girlfriendNickname} ❤️
+                {GIRLFRIEND_PERSONALIZATION.home.portraitCaption}
               </figcaption>
             </motion.figure>
           </div>

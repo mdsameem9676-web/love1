@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import type { JealousyMood } from '../../../types/universe';
+import { GIRLFRIEND_PERSONALIZATION } from '../../../config/personalization';
 import { PoutingBoyfriendIllustration } from '../../animations/CuteIllustrations';
 import { AnimatedProgressBar } from '../../ui/AnimatedProgressBar';
 import { GlassCard } from '../../ui/GlassCard';
@@ -57,7 +58,7 @@ export function getJealousyTier(percent: number): {
   return {
     label: 'Maximum Drama',
     mood: 'maxDrama',
-    statusMessage: 'Peak dramatic pouting achieved! Only Princess hugs can save me now.',
+    statusMessage: `Peak dramatic pouting achieved! Only ${GIRLFRIEND_PERSONALIZATION.name} hugs can save me now.`,
     badgeClass: 'bg-fuchsia-100 text-fuchsia-800',
     barClass: 'bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600',
   };

@@ -6,6 +6,7 @@ import { AmbientRomanticBackground } from '../animations/AmbientRomanticBackgrou
 import { TeddyBearIllustration } from '../animations/CuteIllustrations';
 import { LoveButton } from '../ui/LoveButton';
 import { TypingText } from '../ui/TypingText';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 
 export const WelcomeScreen: React.FC = () => {
   const { config, setStage } = useUniverse();
@@ -39,7 +40,7 @@ export const WelcomeScreen: React.FC = () => {
       >
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-100 to-purple-100 text-rose-700 text-xs sm:text-sm font-semibold mb-5 border border-rose-200/70">
           <Sparkles className="w-4 h-4 text-rose-500" />
-          Made Especially For {config.profile.girlfriendNickname}
+          {GIRLFRIEND_PERSONALIZATION.welcome.badge}
         </div>
 
         <div className="relative flex justify-center mb-4">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import type { JealousyZoneConfig, SecretFinalOption } from '../../../types/universe';
+import { GIRLFRIEND_PERSONALIZATION } from '../../../config/personalization';
 import { AnimatedEnvelope } from '../../animations/AnimatedEnvelope';
 import { HeartExplosion } from '../../animations/HeartExplosion';
 import { GlassCard } from '../../ui/GlassCard';
@@ -59,7 +60,7 @@ export const SecretFinalQuestion: React.FC<SecretFinalQuestionProps> = ({
               <AnimatedEnvelope
                 isOpen={false}
                 size="lg"
-                label="Just For Princess ❤️"
+                label={GIRLFRIEND_PERSONALIZATION.jealousyZone.secretEnvelopeLabel}
               />
 
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-rose-900">

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Heart, RotateCcw, Sparkles } from 'lucide-react';
 import { useUniverse } from '../../context/UniverseContext';
+import { GIRLFRIEND_PERSONALIZATION } from '../../config/personalization';
 import { AmbientRomanticBackground } from '../animations/AmbientRomanticBackground';
 import { AnimatedEnvelope } from '../animations/AnimatedEnvelope';
 import { HeartExplosion } from '../animations/HeartExplosion';
@@ -101,7 +102,7 @@ export const FinalLoveLetter: React.FC = () => {
             <AnimatedEnvelope
               isOpen={step >= 3}
               size="md"
-              label={`For ${config.profile.girlfriendNickname} ❤️`}
+              label={GIRLFRIEND_PERSONALIZATION.finalPage.envelopeLabel}
               sublabel="With All My Heart"
             />
           </motion.div>
@@ -125,7 +126,7 @@ export const FinalLoveLetter: React.FC = () => {
                 Final Love Letter
               </span>
               <span className="font-handwriting text-xl font-bold text-rose-600">
-                My Dearest {config.profile.girlfriendNickname},
+                {GIRLFRIEND_PERSONALIZATION.loveLetters.salutation}
               </span>
             </div>
 
