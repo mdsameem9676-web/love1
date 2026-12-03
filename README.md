@@ -13,10 +13,10 @@ Copy `.env.example` to `.env.local` for local development and set all variables 
 
 ```env
 # Girlfriend website password (DD-MM-YY)
-LOVE_SECRET_PASSWORD=28-08-26
+LOVE_SECRET_PASSWORD
 
 # Hidden Boyfriend Admin Dashboard password
-OWNER_DASHBOARD_PASSWORD=10-11-06
+OWNER_DASHBOARD_PASSWORD
 
 # Long random HMAC secret for HttpOnly session cookies
 AUTH_TOKEN_SECRET=replace_with_a_long_random_32_byte_hex_secret
