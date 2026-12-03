@@ -135,6 +135,11 @@ export async function listPersistedMemories(): Promise<{
     .order('created_at', { ascending: false });
 
   if (error) {
+    if (error.message.toLowerCase().includes('permission denied')) {
+      throw new Error(
+        'Supabase query failed: permission denied for table love_memories. Make sure SUPABASE_SERVICE_ROLE_KEY uses your Secret key (sb_secret_... / service_role, NOT sb_publishable_), and run the updated supabase/schema.sql GRANT statements in Supabase SQL Editor.'
+      );
+    }
     throw new Error(`Supabase query failed: ${error.message}`);
   }
 

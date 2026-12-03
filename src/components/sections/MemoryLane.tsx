@@ -325,7 +325,9 @@ export const MemoryLane: React.FC = () => {
       </div>
 
       {/* Cloud storage status & error messages */}
-      {!memoriesLoading && !cloudConfigured && (
+      {!memoriesLoading &&
+        !cloudConfigured &&
+        (!memoriesLoadError || missingCloudVars.length > 0) && (
         <div className="rounded-2xl bg-amber-50/95 border border-amber-200 px-4 py-3 text-xs sm:text-sm text-amber-900 font-medium">
           <strong>Permanent Cloud Storage Setup Needed:</strong> To upload, edit, and share photos/videos across devices, configure{' '}
           <code className="font-bold">

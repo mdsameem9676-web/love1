@@ -21,3 +21,7 @@ create table if not exists public.love_memories (
 -- Enable Row Level Security; server API routes access this table using
 -- SUPABASE_SERVICE_ROLE_KEY strictly on the backend after password login.
 alter table public.love_memories enable row level security;
+
+-- Ensure backend service_role has explicit table privileges (anon remains blocked)
+grant usage on schema public to service_role;
+grant all on table public.love_memories to service_role;

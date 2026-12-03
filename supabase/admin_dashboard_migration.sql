@@ -116,3 +116,15 @@ alter table public.love_game_options enable row level security;
 alter table public.love_game_settings enable row level security;
 alter table public.love_game_sessions enable row level security;
 alter table public.love_game_responses enable row level security;
+
+-- Ensure backend service_role has explicit privileges across all game tables
+grant usage on schema public to service_role;
+grant all on table
+  public.love_game_boys,
+  public.love_game_questions,
+  public.love_game_options,
+  public.love_game_settings,
+  public.love_game_sessions,
+  public.love_game_responses
+  to service_role;
+grant usage, select on all sequences in schema public to service_role;
