@@ -39,10 +39,15 @@ export interface CloudConfigStatus {
   missing: string[];
 }
 
+export function getPublicBlobToken(): string | undefined {
+  const token = process.env.PUBLIC_BLOB_READ_WRITE_TOKEN?.trim();
+  return token ? token : undefined;
+}
+
 export function getCloudConfigStatus(): CloudConfigStatus {
   const missing: string[] = [];
-  if (!process.env.BLOB_READ_WRITE_TOKEN?.trim()) {
-    missing.push('BLOB_READ_WRITE_TOKEN');
+  if (!getPublicBlobToken()) {
+    missing.push('PUBLIC_BLOB_READ_WRITE_TOKEN');
   }
   if (!process.env.SUPABASE_URL?.trim()) {
     missing.push('SUPABASE_URL');
@@ -50,7 +55,7 @@ export function getCloudConfigStatus(): CloudConfigStatus {
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()) {
     missing.push('SUPABASE_SERVICE_ROLE_KEY');
   }
-  const blobConfigured = !missing.includes('BLOB_READ_WRITE_TOKEN');
+  const blobConfigured = !missing.includes('PUBLIC_BLOB_READ_WRITE_TOKEN');
   const supabaseConfigured =
     !missing.includes('SUPABASE_URL') &&
     !missing.includes('SUPABASE_SERVICE_ROLE_KEY');
@@ -85,9 +90,11 @@ function isVercelBlobUrl(url: string | null | undefined): url is string {
   }
 }
 
-async function deleteBlobIfManaged(url: string | null | undefined): Promise<void> {
+export async function deletePublicBlobIfManaged(
+  url: string | null | undefined
+): Promise<void> {
   if (!isVercelBlobUrl(url)) return;
-  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  const token = getPublicBlobToken();
   if (!token) return;
   await del(url, { token });
 }
@@ -205,7 +212,7 @@ export async function upsertPersistedMemory(
   const previousUrl = (existingRow as { media_url?: string | null } | null)
     ?.media_url;
   if (previousUrl && previousUrl !== normalized.mediaUrl) {
-    await deleteBlobIfManaged(previousUrl).catch((err) => {
+    await deletePublicBlobIfManaged(previousUrl).catch((err) => {
       console.warn('[memories] Failed to delete replaced blob:', err);
     });
   }
@@ -256,7 +263,7 @@ export async function deletePersistedMemory(id: string): Promise<void> {
 
   const existingUrl = (existingRow as { media_url?: string | null } | null)
     ?.media_url;
-  await deleteBlobIfManaged(existingUrl);
+  await deletePublicBlobIfManaged(existingUrl);
 
   if (isDefault) {
     const def = LOVE_UNIVERSE_CONFIG.memories.find((m) => m.id === id)!;

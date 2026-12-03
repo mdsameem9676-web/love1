@@ -32,7 +32,10 @@ import {
   saveGameQuestion,
   saveGameSettings,
 } from '../_lib/adminGameStore.js';
-import { getCloudConfigStatus } from '../_lib/memoryStore.js';
+import {
+  getCloudConfigStatus,
+  getPublicBlobToken,
+} from '../_lib/memoryStore.js';
 import type {
   GameBoyItem,
   GameOptionItem,
@@ -341,12 +344,12 @@ async function handleAdminUpload(
     return;
   }
 
-  const cloudStatus = getCloudConfigStatus();
-  if (!cloudStatus.blobConfigured) {
+  const publicBlobToken = getPublicBlobToken();
+  if (!publicBlobToken) {
     sendJson(res, 503, {
       ok: false,
       error:
-        'Vercel Blob is not configured yet. Add BLOB_READ_WRITE_TOKEN to your environment variables.',
+        'Public Vercel Blob storage is not configured yet. Add PUBLIC_BLOB_READ_WRITE_TOKEN to your environment variables.',
     });
     return;
   }
@@ -372,7 +375,7 @@ async function handleAdminUpload(
     const jsonResponse = await handleUpload({
       body,
       request: req,
-      token: process.env.BLOB_READ_WRITE_TOKEN,
+      token: publicBlobToken,
       onBeforeGenerateToken: async (_pathname, clientPayload) => {
         if (!isOwnerDashboardAuthenticated(req)) {
           throw new Error('Unauthorized admin upload attempt');

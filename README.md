@@ -21,8 +21,8 @@ OWNER_DASHBOARD_PASSWORD=10-11-06
 # Long random HMAC secret for HttpOnly session cookies
 AUTH_TOKEN_SECRET=replace_with_a_long_random_32_byte_hex_secret
 
-# Vercel Blob Read/Write token (server-side only)
-BLOB_READ_WRITE_TOKEN=replace_with_vercel_blob_rw_token
+# Public Vercel Blob Read/Write token for photos & videos (server-side only)
+PUBLIC_BLOB_READ_WRITE_TOKEN=replace_with_public_vercel_blob_rw_token
 
 # Supabase Project URL & Secret / Service Role key (server-side only)
 SUPABASE_URL=https://your-project-ref.supabase.co

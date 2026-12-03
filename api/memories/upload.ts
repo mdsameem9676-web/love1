@@ -8,7 +8,7 @@ import {
 } from '../_lib/auth.js';
 import {
   ALLOWED_CONTENT_TYPES,
-  getCloudConfigStatus,
+  getPublicBlobToken,
   MAX_VIDEO_BYTES,
 } from '../_lib/memoryStore.js';
 
@@ -21,12 +21,12 @@ export default async function handler(
     return;
   }
 
-  const cloudStatus = getCloudConfigStatus();
-  if (!cloudStatus.blobConfigured) {
+  const publicBlobToken = getPublicBlobToken();
+  if (!publicBlobToken) {
     sendJson(res, 503, {
       ok: false,
       error:
-        'Vercel Blob is not configured yet. Add BLOB_READ_WRITE_TOKEN to your environment variables.',
+        'Public Vercel Blob storage is not configured yet. Add PUBLIC_BLOB_READ_WRITE_TOKEN to your environment variables.',
     });
     return;
   }
@@ -50,7 +50,7 @@ export default async function handler(
     const jsonResponse = await handleUpload({
       body,
       request: req,
-      token: process.env.BLOB_READ_WRITE_TOKEN,
+      token: publicBlobToken,
       onBeforeGenerateToken: async (_pathname, clientPayload) => {
         if (!isRequestAuthenticated(req)) {
           throw new Error('Unauthorized upload attempt');

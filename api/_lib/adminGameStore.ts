@@ -1,4 +1,3 @@
-import { del } from '@vercel/blob';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { LOVE_UNIVERSE_CONFIG } from '../../config/loveUniverse.js';
 import type {
@@ -12,7 +11,10 @@ import type {
   GameSettingsData,
   JealousyMood,
 } from '../../src/types/universe.js';
-import { getCloudConfigStatus } from './memoryStore.js';
+import {
+  deletePublicBlobIfManaged,
+  getCloudConfigStatus,
+} from './memoryStore.js';
 
 export const ALLOWED_BOY_IMAGE_TYPES = [
   'image/jpeg',
@@ -56,22 +58,6 @@ function getSupabaseAdmin(): SupabaseClient {
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-}
-
-function isVercelBlobUrl(url: string | null | undefined): url is string {
-  if (!url) return false;
-  try {
-    return new URL(url).hostname.endsWith('.blob.vercel-storage.com');
-  } catch {
-    return false;
-  }
-}
-
-async function deleteBlobIfManaged(url: string | null | undefined): Promise<void> {
-  if (!isVercelBlobUrl(url)) return;
-  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
-  if (!token) return;
-  await del(url, { token });
 }
 
 /* ============================================================================
@@ -148,7 +134,7 @@ export async function saveGameBoy(
 
     const prevUrl = (existing as { image_url?: string } | null)?.image_url;
     if (prevUrl && prevUrl !== boy.imageUrl) {
-      await deleteBlobIfManaged(prevUrl).catch(() => {});
+      await deletePublicBlobIfManaged(prevUrl).catch(() => {});
     }
 
     const { data, error } = await supabase
@@ -236,7 +222,7 @@ export async function deleteGameBoy(id: string): Promise<void> {
     .maybeSingle();
 
   const url = (existing as { image_url?: string } | null)?.image_url;
-  await deleteBlobIfManaged(url).catch(() => {});
+  await deletePublicBlobIfManaged(url).catch(() => {});
 
   const { error } = await supabase.from('love_game_boys').delete().eq('id', id);
   if (error) {

@@ -333,7 +333,7 @@ export const MemoryLane: React.FC = () => {
           <code className="font-bold">
             {missingCloudVars.length > 0
               ? missingCloudVars.join(', ')
-              : 'BLOB_READ_WRITE_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY'}
+              : 'PUBLIC_BLOB_READ_WRITE_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY'}
           </code>{' '}
           in your server environment variables and run{' '}
           <code className="font-bold">supabase/schema.sql</code>.

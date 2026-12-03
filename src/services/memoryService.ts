@@ -1,4 +1,5 @@
 import { upload } from '@vercel/blob/client';
+import { resolveBlobUploadError } from './api';
 import type { MemoryItem, MemoryMediaType } from '../types/universe';
 
 export const ACCEPTED_PHOTO_EXT = '.jpg,.jpeg,.png,.webp';
@@ -118,6 +119,10 @@ export async function uploadMediaToVercelBlob(
   const safeFilename = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const pathname = `memories/${Date.now()}-${safeFilename}`;
 
+  const clientPayload = JSON.stringify({
+    sizeBytes: file.size,
+    mimeType: check.mimeType,
+  });
   onProgress?.(5);
 
   try {
@@ -126,10 +131,7 @@ export async function uploadMediaToVercelBlob(
       handleUploadUrl: '/api/memories/upload',
       contentType: check.mimeType,
       multipart: file.size > 4 * 1024 * 1024,
-      clientPayload: JSON.stringify({
-        sizeBytes: file.size,
-        mimeType: check.mimeType,
-      }),
+      clientPayload,
       onUploadProgress: (evt) => {
         const pct = Math.max(5, Math.min(98, Math.round(evt.percentage)));
         onProgress?.(pct);
@@ -144,13 +146,12 @@ export async function uploadMediaToVercelBlob(
       mediaType: check.mediaType,
     };
   } catch (err) {
-    const msg = err instanceof Error ? err.message : '';
-    if (msg.toLowerCase().includes('client token')) {
-      throw new Error(
-        'Vercel Blob is not configured yet. Connect a Vercel Blob store and set BLOB_READ_WRITE_TOKEN in .env.local (locally) or Vercel Environment Variables (deployed).'
-      );
-    }
-    throw err;
+    throw await resolveBlobUploadError(
+      err,
+      '/api/memories/upload',
+      pathname,
+      clientPayload
+    );
   }
 }
 

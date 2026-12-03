@@ -90,7 +90,7 @@ export const AdminHome: React.FC<AdminHomeProps> = ({ onNavigateTab }) => {
           <strong>Supabase &amp; Vercel Blob Setup Required:</strong> Configure{' '}
           <code className="font-bold">
             {missing.join(', ') ||
-              'BLOB_READ_WRITE_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY'}
+              'PUBLIC_BLOB_READ_WRITE_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY'}
           </code>{' '}
           and run{' '}
           <code className="font-bold">

@@ -1,4 +1,5 @@
 import { upload } from '@vercel/blob/client';
+import { resolveBlobUploadError } from './api';
 import type {
   AdminOverviewStats,
   GameBoyItem,
@@ -99,13 +100,14 @@ export async function uploadAdminBoyPhoto(
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const pathname = `love-game-boys/${Date.now()}-${safeName}`;
 
+  const clientPayload = JSON.stringify({ sizeBytes: file.size, mimeType: mime });
   onProgress?.(5);
   try {
     const blob = await upload(pathname, file, {
       access: 'public',
       handleUploadUrl: '/api/admin/upload',
       contentType: mime,
-      clientPayload: JSON.stringify({ sizeBytes: file.size, mimeType: mime }),
+      clientPayload,
       onUploadProgress: (evt) => {
         onProgress?.(Math.max(5, Math.min(98, Math.round(evt.percentage))));
       },
@@ -113,13 +115,12 @@ export async function uploadAdminBoyPhoto(
     onProgress?.(100);
     return { imageUrl: blob.url, blobPathname: blob.pathname };
   } catch (err) {
-    const msg = err instanceof Error ? err.message : '';
-    if (msg.toLowerCase().includes('client token')) {
-      throw new Error(
-        'Vercel Blob is not configured yet. Connect a Vercel Blob store and set BLOB_READ_WRITE_TOKEN in .env.local (locally) or Vercel Environment Variables (deployed).'
-      );
-    }
-    throw err;
+    throw await resolveBlobUploadError(
+      err,
+      '/api/admin/upload',
+      pathname,
+      clientPayload
+    );
   }
 }
 

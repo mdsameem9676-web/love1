@@ -28,6 +28,7 @@ function localLoveApiPlugin(mode: string): Plugin {
     'LOVE_SECRET_PASSWORD',
     'AUTH_TOKEN_SECRET',
     'BLOB_READ_WRITE_TOKEN',
+    'PUBLIC_BLOB_READ_WRITE_TOKEN',
     'SUPABASE_URL',
     'SUPABASE_SERVICE_ROLE_KEY',
     'JEALOUS_ADMIN_KEY',

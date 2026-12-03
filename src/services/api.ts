@@ -68,3 +68,41 @@ export async function fetchProtectedUniverse(): Promise<LoveUniverseConfig> {
   }
   return data.config;
 }
+
+export async function resolveBlobUploadError(
+  err: unknown,
+  handleUploadUrl: string,
+  pathname: string,
+  clientPayload: string
+): Promise<Error> {
+  const fallbackMsg = err instanceof Error ? err.message : 'Cloud upload failed.';
+  if (!fallbackMsg.toLowerCase().includes('client token')) {
+    return err instanceof Error ? err : new Error(fallbackMsg);
+  }
+
+  try {
+    const resp = await fetch(handleUploadUrl, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'blob.generate-client-token',
+        payload: { pathname, clientPayload, multipart: false },
+      }),
+    });
+    if (!resp.ok) {
+      const data = (await resp.json().catch(() => null)) as {
+        error?: string;
+      } | null;
+      if (data?.error) {
+        return new Error(data.error);
+      }
+    }
+  } catch {
+    // Fall back to configuration message below
+  }
+
+  return new Error(
+    'Public Vercel Blob storage is not configured yet. Connect your Public Vercel Blob store and set PUBLIC_BLOB_READ_WRITE_TOKEN in .env.local (locally) or Vercel Environment Variables (deployed).'
+  );
+}
